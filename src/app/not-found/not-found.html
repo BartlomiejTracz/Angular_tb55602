@@ -1,5 +1,70 @@
-<section>
-  <h2>404 — Nie znaleziono strony</h2>
-  <p>Brak możliwości otwarcia podanego adresu URL: <strong>{{ currentUrl }}</strong></p>
-  <p><a routerLink="/">← Wróć na stronę główną</a></p>
-</section>
+<!-- <h2>404 — Nie znaleziono strony</h2>
+
+<mat-stepper orientation="horizontal" labelPosition="bottom" [linear]="false">
+  <mat-step label="Diagnoza błędu">
+    <div style="padding: 16px 0;">
+      <p>Brak możliwości otwarcia podanego adresu URL:</p>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Błędny adres</mat-label>
+        <mat-icon matPrefix>link_off</mat-icon>
+        <input matInput [value]="currentUrl" readonly />
+      </mat-form-field>
+
+      <div style="margin-top: 8px;">
+        <button mat-stroked-button matStepperNext>
+          Dalej
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+    </div>
+  </mat-step>
+
+  <mat-step label="Powrót do aplikacji">
+    <div style="padding: 16px 0; display: flex; gap: 12px; flex-wrap: wrap;">
+      <a mat-stroked-button routerLink="/">
+        <mat-icon>home</mat-icon>
+        Wróć na stronę główną
+      </a>
+    </div>
+  </mat-step>
+</mat-stepper> -->
+
+<div class="mat-elevation-z8" style="padding: 24px; border-radius: 12px; background-color: #ffffff;">
+  <h2 style="display: flex; align-items: center; gap: 8px; margin-top: 0;">
+    <mat-icon>error_outline</mat-icon>
+    404 — Nie znaleziono strony
+  </h2>
+
+  <mat-stepper orientation="vertical" [linear]="false" animationDuration="600ms">
+    <mat-step label="Wykryto nieistniejącą ścieżkę">
+      <div style="padding: 12px 0;">
+        <p>Brak możliwości otwarcia podanego adresu URL:</p>
+
+        <mat-form-field appearance="outline" style="width: 100%; max-width: 480px;">
+          <mat-label>Nieprawidłowy adres URL</mat-label>
+          <mat-icon matPrefix>warning</mat-icon>
+          <input matInput [value]="currentUrl" readonly />
+          <mat-hint>Podana ścieżka nie istnieje w konfiguracji routingu</mat-hint>
+        </mat-form-field>
+
+        <div style="margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <button mat-flat-button (click)="notifyError()">
+            <mat-icon>notifications_active</mat-icon>
+            Pokaż komunikat błędu
+          </button>
+          <button mat-stroked-button matStepperNext>Przejdź do powrotu</button>
+        </div>
+      </div>
+    </mat-step>
+
+    <mat-step label="Powrót do listy lokalizacji">
+      <div style="padding: 12px 0;">
+        <a mat-fab extended routerLink="/">
+          <mat-icon>home</mat-icon>
+          Wróć na stronę główną
+        </a>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</div>

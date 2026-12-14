@@ -1,15 +1,57 @@
-<section>
-  <h2>Dostępne lokalizacje</h2>
+<h2>Dostępne lokalizacje</h2>
 
-  <ul>
-    @for (loc of locations; track loc.id) {
-      <li>
-        <a [routerLink]="['/details', loc.id]">
-          {{ loc.city }} — {{ loc.country }}
-        </a>
-      </li>
-    } @empty {
-      <li>Brak dostępnych lokalizacji.</li>
-    }
-  </ul>
-</section>
+<mat-accordion displayMode="flat" togglePosition="before" [multi]="true">
+  @for (loc of locations; track loc.id) {
+    <mat-expansion-panel [expanded]="true" style="margin-bottom: 10px;">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <span
+            [matBadge]="loc.id"
+            matBadgePosition="before"
+            matBadgeOverlap="false"
+            matBadgeSize="small"
+            style="padding-left: 12px;"
+          >
+            {{ loc.city }}
+          </span>
+        </mat-panel-title>
+        <mat-panel-description>
+          Kraj: {{ loc.country }}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <a mat-flat-button [routerLink]="['/details', loc.id]">
+        <mat-icon>thermostat</mat-icon>
+        Szczegóły pomiarów ({{ loc.city }})
+      </a>
+    </mat-expansion-panel>
+  } @empty {
+    <p>Brak dostępnych lokalizacji.</p>
+  }
+</mat-accordion>
+
+<!-- // <h2>Dostępne lokalizacje</h2>
+// <mat-accordion displayMode="default" togglePosition="after">
+//   @for (loc of locations; track loc.id) {
+//     <mat-expansion-panel>
+//       <mat-expansion-panel-header>
+//         <mat-panel-title>
+//           <span [matBadge]="loc.id" matBadgeOverlap="false" matBadgeSize="small">
+//             {{ loc.city }}
+//           </span>
+//         </mat-panel-title>
+//         <mat-panel-description>
+//           {{ loc.country }}
+//         </mat-panel-description>
+//       </mat-expansion-panel-header>
+
+//       <p>Otwórz podgląd pomiarów dla stacji: {{ loc.city }}.</p>
+//       <a mat-stroked-button [routerLink]="['/details', loc.id]">
+//         <mat-icon>cloud</mat-icon>
+//         Sprawdź pogodę
+//       </a>
+//     </mat-expansion-panel>
+//   } @empty {
+//     <p>Brak dostępnych lokalizacji.</p>
+//   }
+// </mat-accordion> -->

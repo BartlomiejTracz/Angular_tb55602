@@ -1,9 +1,86 @@
-@if (location) {
-  <h2>Szczegóły pogody: {{ location.city }}</h2>
-  <p><strong>Kraj:</strong> {{ location.country }}</p>
-  <p><strong>Temperatura:</strong> {{ location.temperature }} °C</p>
+<!-- @if (location) {
+  <h2>Stacja meteorologiczna: {{ location.city }}</h2>
+
+  <mat-tab-group headerPosition="above" [mat-stretch-tabs]="false">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon style="margin-right: 8px;">thermostat</mat-icon>
+        Pomiar temperatury
+      </ng-template>
+
+      <div style="padding: 20px 0;">
+        <p>Aktualna temperatura: <strong>{{ location.temperature }} °C</strong></p>
+        <mat-progress-bar
+          mode="determinate"
+          [value]="location.temperature * 2"
+        ></mat-progress-bar>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon style="margin-right: 8px;">public</mat-icon>
+        Dane lokalizacji
+      </ng-template>
+
+      <div style="padding: 20px 0;">
+        <p><strong>Miasto:</strong> {{ location.city }}</p>
+        <p><strong>Kraj:</strong> {{ location.country }}</p>
+        <p><strong>ID stacji:</strong> #{{ location.id }}</p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
 } @else {
   <p>Nie znaleziono danych meteorologicznych dla podanego identyfikatora.</p>
 }
 
-<a routerLink="/">← Powrót do listy</a>
+<div style="margin-top: 16px;">
+  <a mat-stroked-button routerLink="/">
+    <mat-icon>arrow_back</mat-icon>
+    Powrót do listy
+  </a>
+</div> -->
+
+@if (location) {
+  <h2>Stacja meteorologiczna: {{ location.city }}</h2>
+
+  <mat-tab-group headerPosition="below" [mat-stretch-tabs]="true" animationDuration="700ms">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon style="margin-right: 8px;">thermostat</mat-icon>
+        Pomiar temperatury
+      </ng-template>
+
+      <div style="padding: 20px 0;">
+        <p>Aktualna temperatura: <strong>{{ location.temperature }} °C</strong></p>
+        <mat-progress-bar
+          mode="buffer"
+          [value]="location.temperature * 2"
+          [bufferValue]="100"
+        ></mat-progress-bar>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon style="margin-right: 8px;">public</mat-icon>
+        Dane lokalizacji
+      </ng-template>
+
+      <div style="padding: 20px 0;">
+        <p><strong>Miasto:</strong> {{ location.city }}</p>
+        <p><strong>Kraj:</strong> {{ location.country }}</p>
+        <p><strong>ID stacji:</strong> #{{ location.id }}</p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+} @else {
+  <p>Nie znaleziono danych meteorologicznych dla podanego identyfikatora.</p>
+}
+
+<div style="margin-top: 20px;">
+  <a mat-fab extended routerLink="/">
+    <mat-icon>arrow_back</mat-icon>
+    Powrót do listy
+  </a>
+</div>
