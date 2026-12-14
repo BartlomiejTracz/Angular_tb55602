@@ -1,4 +1,4 @@
-<h1>{{ myCustomText }}</h1>
+<!-- <h1>{{ myCustomText }}</h1>
 
 <app-random [max]="10"></app-random>
 <hr />
@@ -6,4 +6,17 @@
 <hr />
 <app-list></app-list>
 
-<router-outlet />
+<router-outlet /> -->
+
+<header>
+    <h1>Pogodynka</h1>
+    <nav>
+        <a routerLink="/">lokalizacja</a>
+    </nav>
+</header>
+
+<hr /> 
+
+<main>
+    <router-outlet />
+</main>
