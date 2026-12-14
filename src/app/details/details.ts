@@ -1,9 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Weather, WeatherData } from '../weather';
 
 @Component({
-  imports: [],
   selector: 'app-details',
-  styleUrl: './details.css',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './details.html',
+  styleUrl: './details.css'
 })
-export class Details {}
+export class Details implements OnInit {
+  private route = inject(ActivatedRoute);
+  private weatherService = inject(Weather);
+
+  location?: WeatherData;
+
+  ngOnInit(): void {
+    this.route.paramMap.subscribe((params) => {
+      const id = Number(params.get('id'));
+      this.location = this.weatherService.getLocationById(id);
+    });
+  }
+}

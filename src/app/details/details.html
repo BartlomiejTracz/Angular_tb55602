@@ -1,1 +1,9 @@
-<p>details works!</p>
+@if (location) {
+  <h2>Szczegóły pogody: {{ location.city }}</h2>
+  <p><strong>Kraj:</strong> {{ location.country }}</p>
+  <p><strong>Temperatura:</strong> {{ location.temperature }} °C</p>
+} @else {
+  <p>Nie znaleziono danych meteorologicznych dla podanego identyfikatora.</p>
+}
+
+<a routerLink="/">← Powrót do listy</a>

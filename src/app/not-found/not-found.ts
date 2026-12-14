@@ -1,9 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-not-found',
-  styleUrl: './not-found.css',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './not-found.html',
+  styleUrl: './not-found.css'
 })
-export class NotFound {}
+export class NotFound {
+  private router = inject(Router);
+  currentUrl: string = this.router.url;
+}
